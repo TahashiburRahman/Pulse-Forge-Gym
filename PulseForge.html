@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PulseForge Athletics | Train Beyond Limits</title>
+
+<!-- Bootstrap 5 -->
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet"
+/>
+
+<!-- Google Fonts -->
+<link
+href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+rel="stylesheet"
+/>
+
+<style>
+:root {
+--pf-bg: #050816;          /* deep midnight */
+--pf-surface: #0a1021;
+--pf-surface-soft: #11162a;
+--pf-accent: #46f0c1;      /* neon mint */
+--pf-accent-soft: rgba(70, 240, 193, 0.14);
+--pf-accent-2: #7f7bff;    /* violet */
+--pf-text-main: #f5f6ff;
+--pf-text-muted: #9aa2c2;
+--pf-border: #21263a;
+--pf-danger: #ff4b86;      /* pink for Pulse */
+--pf-gradient: radial-gradient(circle at 0% 0%, #2a2961 0, transparent 50%),
+radial-gradient(circle at 100% 0%, #185a5c 0, transparent 55%),
+radial-gradient(circle at 50% 115%, #4c1b46 0, transparent 55%);
+--pf-shadow: 0 22px 60px rgba(0, 0, 0, 0.75);
+}
+
+* {
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+margin: 0;
+font-family: "Barlow", system-ui, -apple-system, BlinkMacSystemFont,
+"Segoe UI", sans-serif;
+background: var(--pf-bg);
+background-image: var(--pf-gradient);
+color: var(--pf-text-main);
+}
+
+a {
+text-decoration: none;
+}
+
+/* NAVBAR */
+.navbar {
+background: rgba(5, 8, 22, 0.94);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid rgba(56, 68, 120, 0.5);
+}
+
+.navbar-brand {
+font-family: "Space Grotesk", monospace;
+font-weight: 700;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+font-size: 1rem;
+color: var(--pf-text-main);
+}
+
+/* PULSE IN PINK */
+.navbar-brand .brand-pulse {
+color: var(--pf-danger);
+}
+
+.nav-link {
+font-size: 0.85rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--pf-text-muted) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+color: var(--pf-accent) !important;
+}
+
+.badge-pill {
+border-radius: 999px;
+border: 1px solid rgba(70, 240, 193, 0.3);
+color: var(--pf-accent);
+font-size: 0.7rem;
+padding: 0.15rem 0.6rem;
+text-transform: uppercase;
+letter-spacing: 0.14em;
+}
+
+/* GENERIC SECTIONS */
+section {
+padding: 5rem 0;
+position: relative;
+}
+
+#hero {
+padding-top: 6rem;
+padding-bottom: 4rem;
+}
+
+.section-title {
+font-family: "Space Grotesk", monospace;
+font-weight: 700;
+font-size: 1.8rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+}
+
+.section-subtitle {
+color: var(--pf-text-muted);
+font-size: 0.95rem;
+max-width: 520px;
+}
+
+.section-label {
+font-size: 0.75rem;
+text-transform: uppercase;
+letter-spacing: 0.26em;
+color: var(--pf-accent);
+margin-bottom: 0.6rem;
+}
+
+/* HERO */
+.hero-title {
+font-family: "Space Grotesk", monospace;
+font-size: clamp(2.3rem, 4vw, 3.2rem);
+text-transform: uppercase;
+letter-spacing: 0.16em;
+}
+
+.hero-highlight {
+color: var(--pf-accent);
+}
+
+.hero-subtitle {
+color: var(--pf-text-muted);
+max-width: 480px;
+font-size: 0.98rem;
+}
+
+.hero-cta-main {
+border-radius: 999px;
+padding: 0.85rem 1.9rem;
+background: linear-gradient(135deg, var(--pf-accent), #7bffe6);
+border: none;
+font-size: 0.85rem;
+text-transform: uppercase;
+letter-spacing: 0.16em;
+font-weight: 700;
+color: #02040a;
+box-shadow: 0 16px 40px rgba(70, 240, 193, 0.3);
+}
+
+.hero-cta-main:hover {
+filter: brightness(1.05);
+}
+
+.hero-cta-secondary {
+border-radius: 999px;
+padding: 0.85rem 1.7rem;
+border: 1px solid var(--pf-border);
+background: rgba(14, 19, 46, 0.9);
+font-size: 0.85rem;
+text-transform: uppercase;
+letter-spacing: 0.16em;
+font-weight: 600;
+color: var(--pf-text-main);
+}
+
+.hero-cta-secondary:hover {
+border-color: var(--pf-accent-2);
+box-shadow: 0 10px 26px rgba(127, 123, 255, 0.35);
+}
+
+.hero-meta {
+display: flex;
+flex-wrap: wrap;
+gap: 1.25rem;
+margin-top: 1.5rem;
+font-size: 0.8rem;
+color: var(--pf-text-muted);
+}
+
+.hero-meta strong {
+color: var(--pf-accent);
+font-weight: 600;
+}
+
+.hero-card {
+background: radial-gradient(circle at top, #20234a 0, var(--pf-surface) 45%);
+border-radius: 26px;
+padding: 1.5rem;
+border: 1px solid rgba(94, 109, 173, 0.4);
+box-shadow: var(--pf-shadow);
+position: relative;
+overflow: hidden;
+}
+
+.hero-card::after {
+content: "";
+position: absolute;
+inset: 0;
+background: radial-gradient(circle at 110% -10%, rgba(70, 240, 193, 0.18), transparent 55%);
+pointer-events: none;
+}
+
+.hero-img-main {
+border-radius: 22px;
+width: 100%;
+object-fit: cover;
+max-height: 320px;
+}
+
+.hero-tag {
+position: absolute;
+top: 1.6rem;
+left: 1.6rem;
+background: rgba(5, 8, 22, 0.8);
+border-radius: 999px;
+padding: 0.18rem 0.75rem;
+font-size: 0.7rem;
+text-transform: uppercase;
+letter-spacing: 0.16em;
+color: var(--pf-accent);
+border: 1px solid rgba(70, 240, 193, 0.35);
+}
+
+.hero-stat-badge {
+position: absolute;
+bottom: 1.5rem;
+right: 1.5rem;
+background: rgba(6, 10, 32, 0.86);
+border-radius: 20px;
+padding: 0.9rem 1.1rem 1.05rem;
+display: flex;
+flex-direction: column;
+gap: 0.18rem;
+border: 1px solid rgba(127, 123, 255, 0.45);
+font-size: 0.75rem;
+max-width: 70%;
+}
+
+.hero-stat-badge span:first-child {
+font-size: 0.78rem;
+color: var(--pf-accent-2);
+letter-spacing: 0.16em;
+text-transform: uppercase;
+}
+
+.hero-stat-badge strong {
+font-size: 1.05rem;
+}
+
+/* CARDS / SURFACES */
+.surface-card {
+background: radial-gradient(circle at top, #191d3b 0, var(--pf-surface-soft) 55%);
+border-radius: 22px;
+border: 1px solid var(--pf-border);
+box-shadow: var(--pf-shadow);
+padding: 1.6rem 1.7rem;
+}
+
+.surface-soft {
+background: rgba(12, 15, 40, 0.92);
+border-radius: 18px;
+border: 1px solid var(--pf-border);
+padding: 1.3rem 1.4rem;
+}
+
+/* PROGRAMS */
+.program-pill {
+border-radius: 999px;
+padding: 0.4rem 0.85rem;
+background: rgba(19, 27, 68, 0.9);
+border: 1px solid var(--pf-border);
+font-size: 0.8rem;
+color: var(--pf-text-muted);
+display: inline-flex;
+align-items: center;
+gap: 0.35rem;
+margin: 0.2rem;
+}
+
+.program-pill-dot {
+width: 10px;
+height: 10px;
+border-radius: 999px;
+background: radial-gradient(circle at 30% 30%, #ffffff, var(--pf-accent-2));
+}
+
+.program-card {
+background: rgba(9, 13, 35, 0.95);
+border-radius: 18px;
+border: 1px solid var(--pf-border);
+padding: 1.2rem 1.25rem;
+height: 100%;
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.program-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 18px 46px rgba(0, 0, 0, 0.9);
+border-color: rgba(70, 240, 193, 0.5);
+}
+
+.program-title {
+font-weight: 600;
+font-size: 1rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 0.5rem;
+}
+
+.program-level {
+font-size: 0.7rem;
+text-transform: uppercase;
+letter-spacing: 0.18em;
+color: var(--pf-accent-2);
+}
+
+.program-text {
+font-size: 0.86rem;
+color: var(--pf-text-muted);
+}
+
+/* COACHES */
+.coach-card {
+background: rgba(7, 9, 27, 0.95);
+border-radius: 18px;
+border: 1px solid var(--pf-border);
+padding: 1rem;
+display: flex;
+gap: 0.9rem;
+align-items: center;
+}
+
+.coach-img {
+width: 70px;
+height: 70px;
+border-radius: 18px;
+object-fit: cover;
+border: 2px solid rgba(70, 240, 193, 0.4);
+}
+
+.coach-name {
+font-weight: 600;
+font-size: 0.95rem;
+}
+
+.coach-role {
+font-size: 0.8rem;
+color: var(--pf-accent-2);
+text-transform: uppercase;
+letter-spacing: 0.14em;
+}
+
+.coach-meta {
+font-size: 0.8rem;
+color: var(--pf-text-muted);
+}
+
+/* SCHEDULE */
+.schedule-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 0.9rem;
+margin-top: 1.2rem;
+}
+
+.schedule-slot {
+background: rgba(13, 18, 43, 0.95);
+border-radius: 16px;
+border: 1px solid var(--pf-border);
+padding: 0.75rem 0.9rem;
+font-size: 0.8rem;
+display: flex;
+flex-direction: column;
+gap: 0.15rem;
+}
+
+.schedule-slot strong {
+color: var(--pf-accent);
+font-size: 0.85rem;
+}
+
+.schedule-slot span {
+color: var(--pf-text-muted);
+}
+
+/* PRICING */
+.plan-card {
+background: rgba(7, 9, 24, 0.96);
+border-radius: 20px;
+border: 1px solid var(--pf-border);
+padding: 1.6rem 1.7rem;
+height: 100%;
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+position: relative;
+overflow: hidden;
+}
+
+.plan-card.featured {
+border-color: rgba(70, 240, 193, 0.7);
+box-shadow: 0 24px 60px rgba(70, 240, 193, 0.18);
+}
+
+.plan-tag {
+font-size: 0.7rem;
+text-transform: uppercase;
+letter-spacing: 0.18em;
+color: var(--pf-accent);
+}
+
+.plan-name {
+font-family: "Space Grotesk", monospace;
+font-size: 1.1rem;
+text-transform: uppercase;
+letter-spacing: 0.16em;
+}
+
+.plan-price {
+font-size: 1.5rem;
+font-weight: 700;
+}
+
+.plan-price span {
+font-size: 0.85rem;
+color: var(--pf-text-muted);
+font-weight: 400;
+}
+
+.plan-benefits {
+list-style: none;
+padding-left: 0;
+margin: 0.5rem 0 0.6rem;
+font-size: 0.85rem;
+color: var(--pf-text-muted);
+}
+
+.plan-benefits li::before {
+content: "•";
+color: var(--pf-accent);
+margin-right: 0.5rem;
+}
+
+.plan-cta {
+margin-top: auto;
+}
+
+.btn-outline-accent {
+border-radius: 999px;
+border: 1px solid var(--pf-accent);
+color: var(--pf-accent);
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.14em;
+padding: 0.65rem 1.5rem;
+}
+
+.btn-outline-accent:hover {
+background: var(--pf-accent-soft);
+}
+
+/* APP / PERKS */
+.perks-badge {
+font-size: 0.75rem;
+padding: 0.2rem 0.7rem;
+border-radius: 999px;
+background: rgba(127, 123, 255, 0.16);
+color: var(--pf-accent-2);
+text-transform: uppercase;
+letter-spacing: 0.16em;
+}
+
+.perk-item {
+display: flex;
+gap: 0.6rem;
+align-items: flex-start;
+font-size: 0.86rem;
+color: var(--pf-text-muted);
+}
+
+.perk-dot {
+width: 9px;
+height: 9px;
+border-radius: 999px;
+background: var(--pf-accent);
+margin-top: 0.3rem;
+}
+
+.app-frame {
+border-radius: 30px;
+border: 1px solid rgba(81, 199, 255, 0.5);
+overflow: hidden;
+box-shadow: var(--pf-shadow);
+}
+
+.app-frame img {
+width: 100%;
+display: block;
+object-fit: cover;
+}
+
+/* TESTIMONIAL SLIDER */
+.slider-shell {
+background: rgba(7, 9, 25, 0.98);
+border-radius: 22px;
+border: 1px solid var(--pf-border);
+padding: 1.6rem 1.5rem 2.8rem; /* extra bottom for buttons */
+box-shadow: var(--pf-shadow);
+overflow: hidden;
+position: relative;
+min-height: 190px;
+}
+
+.slider-track {
+display: flex;
+transition: transform 0.6s ease;
+}
+
+.slide {
+min-width: 100%;
+padding-right: 0.4rem;
+}
+
+.slide-quote {
+font-size: 0.92rem;
+color: var(--pf-text-muted);
+margin-bottom: 1rem;        /* more breathing room */
+line-height: 1.6;           /* nicer readability */
+}
+
+.slide-name {
+font-size: 0.88rem;
+font-weight: 600;
+margin-bottom: 0.15rem;
+}
+
+.slide-meta {
+font-size: 0.78rem;
+color: var(--pf-accent-2);
+}
+
+.slider-controls {
+position: absolute;
+right: 1.2rem;
+bottom: 0.9rem;
+display: flex;
+gap: 0.4rem;
+}
+
+.slider-btn {
+width: 26px;
+height: 26px;
+border-radius: 999px;
+border: 1px solid var(--pf-border);
+background: rgba(9, 13, 35, 0.9);
+color: var(--pf-text-muted);
+font-size: 0.8rem;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+}
+
+.slider-btn:hover {
+border-color: var(--pf-accent);
+color: var(--pf-accent);
+}
+
+/* FAQ */
+.faq-item {
+border-bottom: 1px solid var(--pf-border);
+padding: 0.8rem 0;
+}
+
+.faq-q {
+font-size: 0.9rem;
+font-weight: 500;
+}
+
+.faq-a {
+font-size: 0.85rem;
+color: var(--pf-text-muted);
+margin-top: 0.25rem;
+}
+
+/* CONTACT / FOOTER AREA */
+.contact-min {
+font-size: 0.9rem;
+color: var(--pf-text-muted);
+}
+
+.contact-min a {
+color: var(--pf-accent);
+}
+
+footer {
+border-top: 1px solid var(--pf-border);
+padding: 1.5rem 0;
+font-size: 0.75rem;
+color: var(--pf-text-muted);
+background: rgba(5, 7, 18, 0.96);
+margin-top: 1.5rem;
+}
+
+.footer-links a {
+color: var(--pf-text-muted);
+margin-left: 0.8rem;
+}
+
+.footer-links a:hover {
+color: var(--pf-accent);
+}
+
+/* SCROLL REVEAL ANIMATIONS */
+.reveal-on-scroll {
+opacity: 0;
+transform: translateY(40px);
+transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-on-scroll[data-reveal="left"] {
+transform: translateX(-40px);
+}
+
+.reveal-on-scroll[data-reveal="right"] {
+transform: translateX(40px);
+}
+
+.reveal-visible {
+opacity: 1;
+transform: translate(0, 0);
+}
+
+/* RESPONSIVE TWEAKS */
+@media (max-width: 991.98px) {
+#hero {
+padding-top: 5.5rem;
+}
+
+.hero-title {
+text-align: center;
+letter-spacing: 0.12em;
+}
+
+.hero-subtitle,
+.hero-meta {
+text-align: center;
+}
+
+.hero-meta {
+justify-content: center;
+}
+
+.hero-card {
+margin-top: 1rem;
+}
+}
+
+@media (max-width: 767.98px) {
+.section-title {
+font-size: 1.5rem;
+letter-spacing: 0.1em;
+}
+
+.surface-card,
+.surface-soft {
+padding: 1.25rem 1.3rem;
+}
+
+.hero-stat-badge {
+position: static;
+margin-top: 0.8rem;
+max-width: 100%;
+}
+
+.slider-shell {
+padding: 1.4rem 1.2rem 2.6rem;
+}
+
+.slider-controls {
+right: 1rem;
+bottom: 0.7rem;
+}
+}
+
+@media (max-width: 575.98px) {
+.hero-meta {
+gap: 1rem;
+}
+
+.hero-meta > div {
+min-width: 90px;
+text-align: center;
+}
+
+.schedule-grid {
+grid-template-columns: 1fr 1fr;
+}
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#hero">
+<span class="brand-pulse">Pulse</span>Forge
+</a>
+
+<button
+class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#mainNavbar"
+aria-controls="mainNavbar"
+aria-expanded="false"
+aria-label="Toggle navigation"
+>
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+<li class="nav-item">
+<a class="nav-link active" href="#hero">Home</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#programs">Programs</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#coaches">Coaches</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#pricing">Membership</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#schedule">Schedule</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#contact">Visit</a>
+</li>
+</ul>
+<span class="badge-pill ms-lg-3 mt-2 mt-lg-0">
+24/7 access
+</span>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+<div class="container">
+<div class="row align-items-center g-4">
+<div class="col-lg-6">
+<div class="section-label reveal-on-scroll" data-reveal="up">
+Hybrid Strength · Conditioning · Recovery
+</div>
+<h1 class="hero-title mb-2 reveal-on-scroll" data-reveal="up">
+Train <span class="hero-highlight">beyond</span><br />your limits.
+</h1>
+<p class="hero-subtitle mb-4 reveal-on-scroll" data-reveal="up">
+PulseForge Athletics is a performance-focused gym blending strength,
+conditioning and recovery tracking into one membership. Built for
+lifters, athletes and everyday grinders.
+</p>
+<div class="d-flex flex-wrap gap-3 reveal-on-scroll" data-reveal="up">
+<a href="#pricing" class="btn hero-cta-main">Join now</a>
+<a href="#schedule" class="btn hero-cta-secondary">View schedule</a>
+</div>
+<div class="hero-meta reveal-on-scroll" data-reveal="up">
+<div><strong>700m²</strong><br />Training floor</div>
+<div><strong>30+</strong><br />Live classes / week</div>
+<div><strong>3</strong><br />Recovery zones</div>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="hero-card reveal-on-scroll" data-reveal="right">
+<img
+class="hero-img-main"
+src="https://images.pexels.com/photos/1552108/pexels-photo-1552108.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Athlete lifting barbell in a gym"
+/>
+<div class="hero-tag">Live strength class · Tonight 19:00</div>
+<div class="hero-stat-badge">
+<span>Members online</span>
+<strong>187</strong>
+<span>tracking sessions via PulseForge app</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+<div class="container">
+<div class="row g-4 align-items-start">
+<div class="col-lg-5">
+<div class="surface-card reveal-on-scroll" data-reveal="left">
+<div class="section-label">Programs</div>
+<h2 class="section-title mb-2">Built for how you train</h2>
+<p class="section-subtitle mb-3">
+Stack strength cycles, conditioning blocks and recovery sessions
+into one plan. These tracks can later be rendered from your
+backend based on member level.
+</p>
+
+<div class="mb-2">
+<span class="program-pill">
+<span class="program-pill-dot"></span>
+Strength cycles
+</span>
+<span class="program-pill">
+<span class="program-pill-dot"></span>
+Conditioning labs
+</span>
+<span class="program-pill">
+<span class="program-pill-dot"></span>
+Engine &amp; performance
+</span>
+<span class="program-pill">
+<span class="program-pill-dot"></span>
+Mobility &amp; recovery
+</span>
+</div>
+
+<p class="section-subtitle mb-0" style="font-size: 0.85rem;">
+Later: connect these badges to filters, or dynamic class/program
+listings in Laravel.
+</p>
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="row g-3">
+<div class="col-md-6 reveal-on-scroll" data-reveal="up">
+<div class="program-card">
+<div class="program-title">
+Barbell Foundations
+<span class="program-level">Beginner · 6 wk</span>
+</div>
+<p class="program-text">
+Learn the squat, bench, deadlift and overhead press with
+progressive coaching, video cues and tracked loads.
+</p>
+</div>
+</div>
+<div class="col-md-6 reveal-on-scroll" data-reveal="up">
+<div class="program-card">
+<div class="program-title">
+Hybrid Engine Lab
+<span class="program-level">Intermediate</span>
+</div>
+<p class="program-text">
+High-intensity intervals on echo bikes, sleds and rowers with
+built-in recovery blocks and heart rate guidance.
+</p>
+</div>
+</div>
+<div class="col-md-6 reveal-on-scroll" data-reveal="up">
+<div class="program-card">
+<div class="program-title">
+Strength &amp; Aesthetics
+<span class="program-level">Split 4x</span>
+</div>
+<p class="program-text">
+Upper / lower split designed for building strength and physique,
+with accessory work you can customize.
+</p>
+</div>
+</div>
+<div class="col-md-6 reveal-on-scroll" data-reveal="up">
+<div class="program-card">
+<div class="program-title">
+Mobility Reset
+<span class="program-level">All levels</span>
+</div>
+<p class="program-text">
+Guided sessions targeting hips, shoulders and spine with tools
+like bands, foam rollers and breathwork.
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COACHES + TESTIMONIAL SLIDER -->
+<section id="coaches">
+<div class="container">
+<div class="row g-4 align-items-start">
+<div class="col-lg-6">
+<div class="section-label reveal-on-scroll" data-reveal="left">
+Coaching
+</div>
+<h2 class="section-title mb-2 reveal-on-scroll" data-reveal="left">
+Meet your crew
+</h2>
+<p class="section-subtitle mb-3 reveal-on-scroll" data-reveal="left">
+Strength coaches, conditioning specialists and mobility nerds. Add a
+coach model later and render them dynamically with roles, socials and
+certifications.
+</p>
+
+<div class="coach-card mb-2 reveal-on-scroll" data-reveal="up">
+<img
+class="coach-img"
+src="https://images.pexels.com/photos/7676400/pexels-photo-7676400.jpeg?auto=compress&cs=tinysrgb&w=400"
+alt="Coach in grey t-shirt crossing arms in gym"
+/>
+<div>
+<div class="coach-name">Nova Reyes</div>
+<div class="coach-role">Head strength coach</div>
+<div class="coach-meta">
+Powerlifting · Barbell cycles · Technique breakdowns
+</div>
+</div>
+</div>
+
+<div class="coach-card mb-2 reveal-on-scroll" data-reveal="up">
+<img
+class="coach-img"
+src="https://images.pexels.com/photos/6456297/pexels-photo-6456297.jpeg?auto=compress&cs=tinysrgb&w=400"
+alt="Female coach holding clipboard in a gym"
+/>
+<div>
+<div class="coach-name">Eli Park</div>
+<div class="coach-role">Conditioning &amp; engine</div>
+<div class="coach-meta">
+HIIT · endurance · tactical conditioning
+</div>
+</div>
+</div>
+
+<div class="coach-card reveal-on-scroll" data-reveal="up">
+<img
+class="coach-img"
+src="https://images.pexels.com/photos/7991661/pexels-photo-7991661.jpeg?auto=compress&cs=tinysrgb&w=400"
+alt="Coach helping athlete stretch on gym floor"
+/>
+<div>
+<div class="coach-name">Rin Okada</div>
+<div class="coach-role">Mobility &amp; recovery</div>
+<div class="coach-meta">
+Soft tissue work · joint prep · breathing drills
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="slider-shell reveal-on-scroll" data-reveal="right">
+<div class="section-label mb-1">Member stories</div>
+<div class="slider-track" id="testimonialTrack">
+<div class="slide">
+<p class="slide-quote">
+“In six months I've added 40kg to my total and, more
+importantly, my back feels better than it has in years.
+Programming plus the recovery zone has been a game changer.”
+</p>
+<div class="slide-name">Milan · Hybrid member</div>
+<div class="slide-meta">Down 8kg · Up 40kg total</div>
+</div>
+<div class="slide">
+<p class="slide-quote">
+“I came from purely cardio classes. The coaches walked me
+through every lift and now I actually look forward to barbell
+days. The app keeps me honest.”
+</p>
+<div class="slide-name">Zara · Strength track</div>
+<div class="slide-meta">First 100kg deadlift this year</div>
+</div>
+<div class="slide">
+<p class="slide-quote">
+“Love the late sessions. The gym feels like a neon spaceship
+at 10pm, but everything runs on time and the programming is
+serious.”
+</p>
+<div class="slide-name">Leo · Night sessions</div>
+<div class="slide-meta">3x evening classes / week</div>
+</div>
+</div>
+<div class="slider-controls">
+<button class="slider-btn" id="prevSlide" type="button">&#8249;</button>
+<button class="slider-btn" id="nextSlide" type="button">&#8250;</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+<div class="container">
+<div class="text-center mb-4">
+<div class="section-label reveal-on-scroll" data-reveal="up">
+Membership
+</div>
+<h2 class="section-title mb-2 reveal-on-scroll" data-reveal="up">
+Choose your access
+</h2>
+<p class="section-subtitle mx-auto reveal-on-scroll" data-reveal="up">
+Simple tiers now. Later, connect to your subscriptions and gate
+features like towel service, guest passes or recovery lab access.
+</p>
+</div>
+
+<div class="row g-3">
+<div class="col-md-4 reveal-on-scroll" data-reveal="left">
+<div class="plan-card">
+<span class="plan-tag">Day pass</span>
+<div class="plan-name">Drop-in</div>
+<div class="plan-price">$15 <span>/ visit</span></div>
+<ul class="plan-benefits">
+<li>Full gym access for one day</li>
+<li>Includes open gym classes if slots free</li>
+<li>Upgrade to membership same day and save</li>
+</ul>
+<div class="plan-cta">
+<button class="btn btn-outline-accent" type="button">
+Get day pass
+</button>
+</div>
+</div>
+</div>
+<div class="col-md-4 reveal-on-scroll" data-reveal="up">
+<div class="plan-card featured">
+<span class="plan-tag">Most popular</span>
+<div class="plan-name">Hybrid</div>
+<div class="plan-price">$79 <span>/ month</span></div>
+<ul class="plan-benefits">
+<li>24/7 access + open gym</li>
+<li>3 coached classes / week</li>
+<li>Recovery zone + app tracking</li>
+<li>Guest pass x1 / month</li>
+</ul>
+<div class="plan-cta">
+<button class="btn hero-cta-main w-100" type="button">
+Start hybrid
+</button>
+</div>
+</div>
+</div>
+<div class="col-md-4 reveal-on-scroll" data-reveal="right">
+<div class="plan-card">
+<span class="plan-tag">Unlimited</span>
+<div class="plan-name">Pro crew</div>
+<div class="plan-price">$129 <span>/ month</span></div>
+<ul class="plan-benefits">
+<li>Unlimited classes + open gym</li>
+<li>Custom program check-ins</li>
+<li>Priority booking &amp; events</li>
+<li>Discount on merch &amp; bar</li>
+</ul>
+<div class="plan-cta">
+<button class="btn btn-outline-accent" type="button">
+Talk to coach
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EXTRA SECTION 1: APP & PERKS -->
+<section id="perks">
+<div class="container">
+<div class="row g-4 align-items-center">
+<div class="col-lg-6">
+<div class="perks-badge mb-2 reveal-on-scroll" data-reveal="left">
+App &amp; membership perks
+</div>
+<h2 class="section-title mb-2 reveal-on-scroll" data-reveal="left">
+Your data, not just your reps
+</h2>
+<p class="section-subtitle mb-3 reveal-on-scroll" data-reveal="left">
+The PulseForge app logs sets, pulls in wearables and keeps your
+coach in the loop. Later you can connect this section to your actual
+app download links or member portal.
+</p>
+
+<div class="surface-soft reveal-on-scroll" data-reveal="up">
+<div class="perk-item mb-2">
+<div class="perk-dot"></div>
+<div>
+Auto-progressive loads based on last week’s session history,
+synced to your phone.
+</div>
+</div>
+<div class="perk-item mb-2">
+<div class="perk-dot"></div>
+<div>
+Rest timers, RPE logging and movement demo library built into
+every workout.
+</div>
+</div>
+<div class="perk-item">
+<div class="perk-dot"></div>
+<div>
+Badge system and leaderboards for friendly competition without
+toxic ranking.
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-6 reveal-on-scroll" data-reveal="right">
+<div class="app-frame">
+<img
+src="https://images.pexels.com/photos/9553882/pexels-photo-9553882.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Person holding phone with fitness app open"
+/>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EXTRA SECTION 2: SCHEDULE + FAQ -->
+<section id="schedule">
+<div class="container">
+<div class="row g-4">
+<div class="col-lg-7">
+<div class="surface-card reveal-on-scroll" data-reveal="left">
+<div class="section-label">Weekly rhythm</div>
+<h2 class="section-title mb-2">Sample schedule</h2>
+<p class="section-subtitle mb-3">
+Later, this grid can be rendered from a classes table. For now
+it’s a simple layout showing how your week could look.
+</p>
+
+<div class="schedule-grid">
+<div class="schedule-slot">
+<strong>Mon</strong>
+<span>06:30 · Engine Lab</span>
+<span>19:00 · Barbell Foundations</span>
+</div>
+<div class="schedule-slot">
+<strong>Tue</strong>
+<span>07:00 · Mobility Reset</span>
+<span>18:30 · Strength &amp; Aesthetics</span>
+</div>
+<div class="schedule-slot">
+<strong>Wed</strong>
+<span>06:30 · Engine Lab</span>
+<span>20:00 · Open Gym Crew</span>
+</div>
+<div class="schedule-slot">
+<strong>Thu</strong>
+<span>07:00 · Hybrid Conditioning</span>
+<span>19:30 · Strength &amp; Aesthetics</span>
+</div>
+<div class="schedule-slot">
+<strong>Fri</strong>
+<span>06:30 · Engine Lab</span>
+<span>18:00 · Strong Friday</span>
+</div>
+<div class="schedule-slot">
+<strong>Sat</strong>
+<span>09:00 · Team WOD</span>
+<span>11:00 · Mobility Flow</span>
+</div>
+<div class="schedule-slot">
+<strong>Sun</strong>
+<span>Open gym · 09:00–14:00</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-5">
+<div class="surface-soft reveal-on-scroll" data-reveal="right">
+<div class="section-label">FAQ</div>
+<h3 class="mb-2" style="font-family: 'Space Grotesk', monospace; font-size: 1.1rem;">
+Things people ask before joining
+</h3>
+
+<div class="faq-item">
+<div class="faq-q">Do I need experience to start?</div>
+<div class="faq-a">
+No. The foundations track is built for beginners. We scale
+weight, volume and conditioning to your level.
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Can I pause my membership?</div>
+<div class="faq-a">
+Yes. We offer short-term holds for vacations, exams or injuries.
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Is there parking or bike storage?</div>
+<div class="faq-a">
+Underground parking after 18:00 and secure indoor bike racks all
+day.
+</div>
+</div>
+<div class="faq-item mb-0">
+<div class="faq-q">Do you have showers &amp; lockers?</div>
+<div class="faq-a">
+Full showers, towels add-on and day lockers included in all
+memberships.
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT / VISIT -->
+<section id="contact">
+<div class="container">
+<div class="row g-4 align-items-start">
+<div class="col-lg-6">
+<div class="surface-card reveal-on-scroll" data-reveal="left">
+<div class="section-label">Visit</div>
+<h2 class="section-title mb-2">Come train with us</h2>
+<p class="section-subtitle mb-3">
+One-page contact style: just the essentials — address, hours and
+how to reach us. You can later attach booking or sign-up flows.
+</p>
+
+<div class="contact-min mb-3">
+<strong>Address</strong><br />
+42 Neon Block, Warehouse District<br />
+Cityname, Country 00000
+</div>
+
+<div class="contact-min mb-3">
+<strong>Hours</strong><br />
+<span>Mon–Fri · 05:30 – 23:00</span><br />
+<span>Sat–Sun · 07:00 – 21:00</span>
+</div>
+
+<div class="contact-min mb-3">
+<strong>Contact</strong><br />
+Phone:
+<a href="tel:+15551234567">+1 (555) 123-4567</a><br />
+Email:
+<a href="mailto:crew@pulseforge.fit">crew@pulseforge.fit</a>
+</div>
+
+<div class="d-flex flex-wrap gap-3">
+<a href="tel:+15551234567" class="btn hero-cta-main">
+Call front desk
+</a>
+<a href="#pricing" class="btn hero-cta-secondary">
+View memberships
+</a>
+</div>
+</div>
+</div>
+
+<div class="col-lg-6 reveal-on-scroll" data-reveal="right">
+<div class="surface-soft" style="height: 230px; display: flex; align-items: center; justify-content: center; text-align: center;">
+<span class="section-subtitle" style="max-width: 360px;">
+Map placeholder — embed Google Maps or your preferred map widget
+here, pointing to your location.
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+<div class="mb-2 mb-md-0">
+&copy; <span id="year"></span> PulseForge Athletics. All rights reserved.
+</div>
+<div class="footer-links">
+<a href="#hero">Home</a>
+<a href="#pricing">Membership</a>
+<a href="#contact">Visit</a>
+</div>
+</div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Scroll reveal + slider JS -->
+<script>
+// Dynamic year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Scroll reveal
+const revealEls = document.querySelectorAll(".reveal-on-scroll");
+const obs = new IntersectionObserver(
+(entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+entry.target.classList.add("reveal-visible");
+obs.unobserve(entry.target);
+}
+});
+},
+{ threshold: 0.18 }
+);
+revealEls.forEach((el) => obs.observe(el));
+
+// Simple testimonial slider
+const track = document.getElementById("testimonialTrack");
+const prevBtn = document.getElementById("prevSlide");
+const nextBtn = document.getElementById("nextSlide");
+const slides = document.querySelectorAll("#testimonialTrack .slide");
+let currentSlide = 0;
+
+function updateSlider() {
+track.style.transform = `translateX(-${currentSlide * 100}%)`;
+}
+
+nextBtn.addEventListener("click", () => {
+currentSlide = (currentSlide + 1) % slides.length;
+updateSlider();
+});
+
+prevBtn.addEventListener("click", () => {
+currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+updateSlider();
+});
+
+// Auto-rotate every 8 seconds
+setInterval(() => {
+currentSlide = (currentSlide + 1) % slides.length;
+updateSlider();
+}, 8000);
+</script>
+</body>
+</html>
